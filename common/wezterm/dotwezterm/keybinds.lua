@@ -72,6 +72,22 @@ return {
     -- 貼り付け
     { key = "v", mods = "SUPER", action = act.PasteFrom("Clipboard") },
 
+    -- 入力中の単語移動 (Option + 左右)
+    {
+      key = "LeftArrow",
+      mods = "OPT",
+      action = act.SendKey({ key = "b", mods = "ALT" }),
+    },
+    {
+      key = "RightArrow",
+      mods = "OPT",
+      action = act.SendKey({ key = "f", mods = "ALT" }),
+    },
+
+    -- プロンプト単位でスクロール
+    { key = "UpArrow", mods = "SUPER", action = act.ScrollToPrompt(-1) },
+    { key = "DownArrow", mods = "SUPER", action = act.ScrollToPrompt(1) },
+
     -- Pane作成 leader + r or d
     { key = "d", mods = "LEADER", action = act.SplitVertical({ domain = "CurrentPaneDomain" }) },
     { key = "r", mods = "LEADER", action = act.SplitHorizontal({ domain = "CurrentPaneDomain" }) },

@@ -310,6 +310,9 @@ require("lazy").setup({
     },
 
     opts = {
+      -- Markdown は開いた直後はプレーン表示にする
+      enabled = false,
+
       -- markdown render を有効化する mode
       render_modes = { "n", "c", "i" },
 
@@ -467,32 +470,12 @@ require("lazy").setup({
   -- LSP
   {
     "neovim/nvim-lspconfig",
+    dependencies = {
+      "hrsh7th/cmp-nvim-lsp",
+    },
 
     config = function()
-      vim.lsp.config("lua_ls", {
-        settings = {
-          Lua = {
-            diagnostics = {
-              globals = { "vim" },
-            },
-          },
-        },
-      })
-
-      vim.api.nvim_create_autocmd("LspAttach", {
-        callback = function(ev)
-          local opts = { buffer = ev.buf, silent = true }
-
-          vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
-          vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
-          vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
-
-          vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
-          vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
-
-          vim.keymap.set("n", "<leader>d", vim.diagnostic.open_float, opts)
-        end,
-      })
+      require("config.lsp").setup()
     end,
   },
   -- mason
@@ -515,12 +498,7 @@ require("lazy").setup({
     },
 
     opts = {
-      ensure_installed = {
-        "bashls",
-        "clangd",
-        "lua_ls",
-        "pyright",
-      },
+      ensure_installed = require("config.lsp").servers,
       automatic_enable = true,
     },
   },
@@ -548,7 +526,7 @@ require("lazy").setup({
             select = true,
           }),
           ["<Tab>"] = cmp.mapping.select_next_item(),
-          ["S-<Tab>"] = cmp.mapping.select_prev_item(),
+          ["<S-Tab>"] = cmp.mapping.select_prev_item(),
         }),
       })
     end,
@@ -605,12 +583,22 @@ require("lazy").setup({
     config = function()
       local lint = require("lint")
 
+      lint.linters.zsh = {
+        cmd = "zsh",
+        stdin = false,
+        args = { "-n" },
+        stream = "stderr",
+        ignore_exitcode = true,
+        parser = require("lint.parser").from_errorformat(
+          "%l:%l: %m"
+        ),
+      }
+
       lint.linters_by_ft = {
         python = { "ruff" },
 
         sh = { "shellcheck" },
         bash = { "shellcheck" },
-        zsh = { "shellcheck" },
       }
 
       vim.api.nvim_create_autocmd({
@@ -701,6 +689,26 @@ require("lazy").setup({
 
     opts = {
       check_ts = true,
+    },
+  },
+
+  -- alignment
+  {
+    "junegunn/vim-easy-align",
+
+    keys = {
+      {
+        "ga",
+        "<Plug>(EasyAlign)",
+        mode = "n",
+        desc = "Align with motion",
+      },
+      {
+        "ga",
+        "<Plug>(EasyAlign)",
+        mode = "x",
+        desc = "Align selection",
+      },
     },
   },
 

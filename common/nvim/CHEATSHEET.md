@@ -75,6 +75,16 @@ LSP keymap は LSP が attach された buffer で有効です．
 | normal | `Leader Leader` | buffer を format |
 | normal | `Leader m` | Markdown render を切り替え |
 
+## Alignment
+
+| Mode | Key | Action |
+| --- | --- | --- |
+| normal | `ga{motion}{delimiter}` | motion の範囲を整列 |
+| visual | `ga{delimiter}` | 選択範囲を整列 |
+
+たとえば，visual mode で複数行を選択して `ga=` と入力すると，
+`=` の位置が揃います．
+
 ## Git
 
 | Mode | Key | Action |

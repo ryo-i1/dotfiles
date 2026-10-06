@@ -157,6 +157,33 @@ _update_vcs_info_msg() {
 }
 add-zsh-hook precmd _update_vcs_info_msg
 
+if [[ "${TERM_PROGRAM:-}" == "WezTerm" \
+    && -z "${__WEZTERM_SEMANTIC_ZONES_INSTALLED:-}" ]]; then
+  __WEZTERM_SEMANTIC_ZONES_INSTALLED=1
+  __wezterm_semantic_preexec_seen=""
+
+  PROMPT=$'%{\e]133;P;k=i\a%}'"${PROMPT}"$'%{\e]133;B\a%}'
+  PROMPT2=$'%{\e]133;P;k=s\a%}'"${PROMPT2}"$'%{\e]133;B\a%}'
+
+  _wezterm_semantic_precmd() {
+    local ret="$?"
+
+    if [[ -n "${__wezterm_semantic_preexec_seen}" ]]; then
+      print -n "\e]133;D;${ret};aid=$$\a"
+    fi
+
+    print -n "\e]133;A;cl=m;aid=$$\a"
+    __wezterm_semantic_preexec_seen=1
+  }
+
+  _wezterm_semantic_preexec() {
+    print -n "\e]133;C;\a"
+  }
+
+  add-zsh-hook precmd _wezterm_semantic_precmd
+  add-zsh-hook preexec _wezterm_semantic_preexec
+fi
+
 
 ##################################################
 # Alias

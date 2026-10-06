@@ -47,6 +47,8 @@
 | `Leader [` | copy mode を開始 |
 | `Cmd+c` | clipboard へコピー |
 | `Cmd+v` | clipboard から貼り付け |
+| `Cmd+UpArrow` | 前の prompt まで scroll |
+| `Cmd+DownArrow` | 後の prompt まで scroll |
 
 ### Copy Mode
 
@@ -88,3 +90,5 @@
 | --- | --- |
 | `¥` | `\` を入力 |
 | `Opt+¥` | `¥` を入力 |
+| `Opt+LeftArrow` | 入力中に前の単語へ移動 |
+| `Opt+RightArrow` | 入力中に次の単語へ移動 |
