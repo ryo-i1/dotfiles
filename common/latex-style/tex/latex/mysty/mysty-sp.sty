@@ -162,6 +162,26 @@
 }
 \makeatother
 
+% caption spacing
+\makeatletter
+\newcommand{\sp@captionline@apply}{
+  \captionsetup{font={stretch=\sp@line@stretch}}
+}
+\makeatother
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Figure
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\makeatletter
+\newcommand{\sp@figure@apply}{
+  \renewenvironment{figure}[1][p]
+    {\@float{figure}[p]}
+    {\end@float}
+}
+\makeatother
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % MAIN
@@ -173,6 +193,8 @@
   \sp@geometry@apply
   \sp@fancyhdr@apply
   \sp@line@apply
+  \sp@captionline@apply
+  \sp@figure@apply
 }
 \makeatother
 
