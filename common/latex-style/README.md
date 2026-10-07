@@ -45,16 +45,13 @@
 
 | command | example | description |
 |---|---|---|
-| `\erase{<text>}` | `\erase{修正前}` | テキストを黒色で出力します． |
 | `\red{<text>}` | `\red{重要}` | テキストを赤色で出力します． |
 | `\blue{<text>}` | `\blue{メモ}` | テキストを青色で出力します． |
-| `\dd` | `\int f(x)\,\dd x` | 微分記号の upright `d` です． |
 | `\hquad` | `A\hquad B` | `0.5em` の水平スペースです． |
 | `\tblcaption{<caption>}` | `\tblcaption{結果}` | `minipage` 内などで表キャプションを出します． |
 | `\unit{<unit>}` | `10\unit{m/s}` | `siunitx` の単位を薄い空白付きで出します． |
 | `\unitb{<unit>}` | `速度\unitb{m/s}` | 角括弧付きの単位を出します． |
 | `\MCBibPrint` | `\MCBibPrint` | 本文中で `\cite` が使われた場合だけ文献リストを出します． |
-| `\MCSubfilePostamble` | `\MCSubfilePostamble` | `\clearpage` してから `\MCBibPrint` を実行します．`subfiles` 用の後処理です． |
 
 ### 自動設定
 

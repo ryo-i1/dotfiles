@@ -1,3 +1,4 @@
+% 2026/10/07
 % mysty-common.sty
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{mysty-common}[common settings]
@@ -8,6 +9,8 @@
 % API (preamble):
 %   - \MCFontSize{14pt}
 %   - \MCKeepSmallFontNormal
+%   - \MCBibStyle{myjunsrt}
+%   - \MCBibFile{myrefs}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -20,8 +23,7 @@
 \RequirePackage{graphicx}
 \RequirePackage{xcolor}
 \RequirePackage{amsmath}
-%\RequirePackage{amssymb}
-%\RequirePackage{amsfonts}
+\RequirePackage{amssymb}
 \RequirePackage{bm}
 \RequirePackage{siunitx}
 \RequirePackage{booktabs}
@@ -44,10 +46,8 @@
 % Helper
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\providecommand{\erase}[1]{\textcolor{black}{#1}}
 \providecommand{\red}[1]{\textcolor{red}{#1}}
 \providecommand{\blue}[1]{\textcolor{blue}{#1}}
-\providecommand{\dd}{\mathrm{d}}
 \providecommand{\hquad}{\hspace{0.5em}}
 
 % table caption in minipage
@@ -151,16 +151,6 @@
   \fi
 }
 \makeatother
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% subfiles
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\newcommand{\MCSubfilePostamble}{
-  \clearpage
-  \MCBibPrint
-}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
