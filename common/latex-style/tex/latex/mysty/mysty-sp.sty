@@ -24,7 +24,9 @@
 
 \ifdefined\SP
   \RequirePackage{fancyhdr}
-  \RequirePackage[dvipdfmx,truedimen]{geometry}
+  \@ifpackageloaded{geometry}{}{%
+    \RequirePackage[dvipdfmx,truedimen]{geometry}%
+  }
   \RequirePackage{setspace}
   \RequirePackage{caption}
 \fi
