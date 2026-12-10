@@ -39,6 +39,10 @@ dotfiles/
 
 ### Homebrew
 
+```bash
+brew install neovim ripgrep fd node stylua shfmt clang-format jq prettier black shellcheck ruff
+```
+
 - telescope
     - `ripgrep fd`
 - LSP
